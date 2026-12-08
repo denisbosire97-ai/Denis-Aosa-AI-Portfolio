@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NewsBot Intelligence System 2.0 — Interactive Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: #1e293b; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; border: 1px solid #334155; }
+    textarea { width: 100%; height: 130px; border-radius: 8px; padding: 0.75rem; background: #0f172a; color: #fff; border: 1px solid #475569; }
+    button { background: #2563eb; color: #fff; border: none; padding: 0.65rem 1.3rem; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 0.6rem; }
+    pre { background: #020617; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <h1>NewsBot Intelligence System 2.0</h1>
+  <p>Multilingual Classification, Topic Discovery, Summarization, Framing Analysis &amp; Conversational NLP</p>
+  <div class="card">
+    <h3>Analyze Article or Multilingual Wire Dispatch</h3>
+    <textarea id="articleInput" placeholder="Paste English, Spanish, French, German, or Swahili news text..."></textarea>
+    <button onclick="runAnalysis()">Run NewsBot 2.0 Analysis</button>
+  </div>
+  <div class="card">
+    <h3>Structured Intelligence Output</h3>
+    <pre id="resultBox">Ready.</pre>
+  </div>
+  <script>
+    async function runAnalysis() {
+      const text = document.getElementById('articleInput').value;
+      const res = await fetch('/analyze', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ text }) });
+      document.getElementById('resultBox').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
